@@ -1,6 +1,6 @@
 # ArGuide status
 
-**Last updated:** 2026-11-28 · **Branch:** `feature/product-migrations` (pushed; no pull request yet) · **Last commit:** `6f9c347` (database upgrades, followed by this status update). The merge of PR #3 is `e4730a5`. The merge of PR #1 is `4d31085`. The tag `pre-refactor` (`599369b`) marks the old prototype.
+**Last updated:** 2026-12-05 · **Branch:** `feature/product-migrations` · **Last commit:** `a899259` (product plan and migration handoff, followed by the agent instructions update). The database upgrades are in `6f9c347`. The merge of PR #3 is `e4730a5`. The merge of PR #1 is `4d31085`. The tag `pre-refactor` (`599369b`) marks the old prototype.
 
 > **▶ Resume here (2026-11-28).** The owner confirmed the target (HAL's iDEX DRISHTI Challenge 9) and approved [`docs/PRODUCT_PLAN.md`](docs/PRODUCT_PLAN.md): four pull requests, **A** database upgrades, **B** aircraft register, **C** solo pre-flight check, **D** defect log. **A is committed and pushed on `feature/product-migrations`; no pull request has been opened.** B to D are not started. Exact next steps and notes are in §8.
 
@@ -280,6 +280,7 @@ The finished plan is in [`docs/history/UI_REFRESH_PLAN.md`](docs/history/UI_REFR
 
 | Date | What happened |
 |---|---|
+| 2026-12-05 | The owner asked to commit and push the pending `AGENTS.md` update. It explains how to find unfinished work on other branches, links the product plan, records the migration rules, and adds guidance for comparing call test failures with `main`. Checked the documentation diff and its new references. The moving-card call rerun remains pending before the PR A merge. |
 | 2026-11-28 (product plan and PR A) | The owner confirmed the HAL challenge as the target and chose: all three features, thin, in order; technician signs solo checks and experts verify fixes; experts and admins add aircraft; defects only from signed checks. Plan approved and saved in `docs/PRODUCT_PLAN.md`. Built PR A (Alembic upgrades at start-up, 5 new tests) on `feature/product-migrations`, then committed and pushed it at the owner's request. Results in §2. Reviewed by the author only (no separate reviewer). No pull request opened. Test servers stopped, test data removed. Unfinished: a passing moving-card call check (it failed on `main` too), pull request and merge, B to D, real-webcam check of the thumbs-down clear. |
 | 2026-11-28 (UI refresh merge) | Merged PR #2 into `main` as `1837b2b`, preserving the password removal, hands-free changes and UI refresh as separate commits. Verified both old Vercel projects skipped the PR builds. Brave results are in §2. The temporary review and test servers were stopped, and browser test databases and clips were removed. The next local run starts at first-admin setup. |
 | 2026-11-28 (UI refresh verification) | Finished first-admin setup and the Flight line refresh. Confirmed that simultaneous setup requests create one admin, removed the local test database after checking its contents, and updated the run and private-network instructions. Unit checks, types, both builds, two-browser checks and the responsive review are recorded in §2. The real-webcam check remains open. |
