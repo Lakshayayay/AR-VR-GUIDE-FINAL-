@@ -1,8 +1,8 @@
 # ArGuide status
 
-**Last updated:** 2026-12-05 · **Branch:** `feature/product-migrations` · **Last commit:** `a899259` (product plan and migration handoff, followed by the agent instructions update). The database upgrades are in `6f9c347`. The merge of PR #3 is `e4730a5`. The merge of PR #1 is `4d31085`. The tag `pre-refactor` (`599369b`) marks the old prototype.
+**Last updated:** 2026-12-05 · **Branch:** `main` after PR #4 · **Last commit:** `9164ee1` (agent workflow, followed by this handoff and the PR #4 merge). The database upgrades are in `6f9c347`. The merge of PR #3 is `e4730a5`. The merge of PR #1 is `4d31085`. The tag `pre-refactor` (`599369b`) marks the old prototype.
 
-> **▶ Resume here (2026-11-28).** The owner confirmed the target (HAL's iDEX DRISHTI Challenge 9) and approved [`docs/PRODUCT_PLAN.md`](docs/PRODUCT_PLAN.md): four pull requests, **A** database upgrades, **B** aircraft register, **C** solo pre-flight check, **D** defect log. **A is committed and pushed on `feature/product-migrations`; no pull request has been opened.** B to D are not started. Exact next steps and notes are in §8.
+> **▶ Resume here (2026-12-05).** The approved [`docs/PRODUCT_PLAN.md`](docs/PRODUCT_PLAN.md) for HAL's iDEX DRISHTI Challenge 9 has four steps. **A, database upgrades, is complete through [PR #4](https://github.com/Lakshayayay/AR-VR-GUIDE-FINAL-/pull/4).** Next is **B, aircraft register**, followed by **C, solo pre-flight check**, and **D, defect log**. See §8.
 
 > **UI refresh and clean start (2026-11-28).** ArGuide creates a first admin on a fresh database and keeps three editable starter checklists. The Flight line refresh includes role-specific Home screens, desktop navigation and phone tabs, responsive records, a printable report and updated People and Checklist screens. Call notifications leave the call controls available. The previous local test database was removed (§3).
 
@@ -52,7 +52,9 @@ The refurbished base was merged in PR #1 (`4d31085`). The refresh is on `main` t
 | AR (updated 2026-11-21) | In generated-camera tests, drawings follow a moving textured surface on both screens, and also a small object that moves while the camera is still (e.g. a card sliding on a bench). On the owner's real dark-room frame the tracker now finds enough points for large drawings; bare areas are flagged. Line styles: **solid** = stuck to the part, or just lost (held solid for 0.5 s), or fixed to the screen because nothing here can hold it; **faded and dashed** = was attached, the part is out of view (the screen says so in words). Hands-free input: point, pinch to draw (smooth curve), an open palm that moves rubs out parts of marks at once. A **thumbs-down held for 1 s clears all drawings**, the expert's too (beep, buzz and banner when the hold starts; only a confident reading counts; both sides are told). Guide toggles the hand outline. The Hands button names what is seen. Undo is a button; Clear all is a button or the thumbs-down. `?debug=ar` on a call page shows speeds, gesture, pinch size and every drawing's state. Hand behaviour is tested with synthetic landmarks and generated pictures, never a real moving hand |
 | Robustness | Each call has its own private room. Rejoining restores drawings and freeze. A call left with nobody connected for 2 minutes is ended automatically. Replies to an outdated video offer are ignored |
 
-### Checks (2026-11-21, final tree before the merge; rows marked historical were not re-run)
+### Checks
+
+**Database upgrade merge checks (2026-12-05):** 18 backend tests, 58 web tests, TypeScript and the webpack production build passed. In Brave, ordinary and moving-card calls passed against `next start`. The ordinary call also passed against `next dev --webpack`. The generated-hand development test initially timed out with both backends. It passed on the migration branch after a temporary runner matched webpack's hand-worker URL directly. The repository's test script was unchanged. The default Turbopack build was blocked by a local port permission error.
 
 **Database upgrades (2026-11-28, `feature/product-migrations`):** server tests 18 of 18 pass (13 earlier, 5 new, each seen failing first). Web tests 58 of 58, types clean, production build passes. The hand-written first migration produces the same table definitions as the old code (compared directly). A database made by `main`'s code was upgraded by the new server with its records kept, an empty folder started cleanly, and the old code still ran on the upgraded database. `web/` is unchanged from `main`.
 
@@ -64,9 +66,9 @@ Two-browser calls (production build, Chrome for Testing) were unreliable while o
 | Generated hand | Failed: hand loop 18/s (needs 20) | Pass | Failed: expert's arrow took 1582 ms (limit 1000) |
 | Moving card + generated hand | Failed: saved recording lacked the drawing (earlier live checks passed) | Failed: box not found again within 5 s of resuming | Failed: dot or box missing on the expert's side |
 
-"Side by side" used the same web build, alternating this branch's server and `main`'s. `main` fails too, so nothing shows the database change causes these; the cause is not confirmed. **The moving-card check did not pass on either today.** Rerun it on a quiet computer before merging.
+"Side by side" used the same web build, alternating this branch's server and `main`'s. The moving-card check failed with both backends on 2026-11-28 and passed with the migration branch's backend in the 2026-12-05 rerun above.
 
-**Not run for this branch:** `next dev` and Brave. The step from version `0001` to a later one does not exist yet, so the backup copy is tested only on its own.
+**Not run on 2026-11-28:** `next dev` and Brave. The step from version `0001` to a later one does not exist yet, so the backup copy is tested only on its own.
 
 **UI refresh (2026-11-28):** 13 server tests, 58 web tests, TypeScript, and the default and webpack production builds passed. The ordinary call, generated-hand call, and moving-card call with generated hands passed in Chrome for Testing on both `next start` and `next dev`. During a parallel repeat, the production generated-hand case timed out waiting for a pinch to end, and the development moving-card case timed out waiting for the rubbing banner to clear. Both passed in isolated reruns. The cause was not confirmed.
 
@@ -259,8 +261,8 @@ The finished plan is in [`docs/history/UI_REFRESH_PLAN.md`](docs/history/UI_REFR
 
 | Step | State |
 |---|---|
-| **A. Database upgrades** ([detailed steps](docs/PRODUCT_PLAN_PR_A.md)) | Committed and pushed on `feature/product-migrations`. **Next:** rerun the moving-card call check on a quiet computer (§2). **Waiting on the owner:** open the pull request and merge it (merge commit) |
-| **B. Aircraft register** | Not started. Begins after A is merged |
+| **A. Database upgrades** ([detailed steps](docs/PRODUCT_PLAN_PR_A.md)) | Complete through [PR #4](https://github.com/Lakshayayay/AR-VR-GUIDE-FINAL-/pull/4). The moving-card call passed before merge (§2) |
+| **B. Aircraft register** | Next. Branch off `main` |
 | **C. Solo pre-flight check** | Not started |
 | **D. Defect log** | Not started |
 
@@ -280,6 +282,7 @@ The finished plan is in [`docs/history/UI_REFRESH_PLAN.md`](docs/history/UI_REFR
 
 | Date | What happened |
 |---|---|
+| 2026-12-05 (database upgrades merge) | The owner asked to bring the migration branch into `main`. Verified the migration and call checks in §2 and opened PR #4 for a merge commit. Stopped the temporary browser-test servers and removed their data. The local production test build points to port 8001. Aircraft register is next. |
 | 2026-12-05 | The owner asked to commit and push the pending `AGENTS.md` update. It explains how to find unfinished work on other branches, links the product plan, records the migration rules, and adds guidance for comparing call test failures with `main`. Checked the documentation diff and its new references. The moving-card call rerun remains pending before the PR A merge. |
 | 2026-11-28 (product plan and PR A) | The owner confirmed the HAL challenge as the target and chose: all three features, thin, in order; technician signs solo checks and experts verify fixes; experts and admins add aircraft; defects only from signed checks. Plan approved and saved in `docs/PRODUCT_PLAN.md`. Built PR A (Alembic upgrades at start-up, 5 new tests) on `feature/product-migrations`, then committed and pushed it at the owner's request. Results in §2. Reviewed by the author only (no separate reviewer). No pull request opened. Test servers stopped, test data removed. Unfinished: a passing moving-card call check (it failed on `main` too), pull request and merge, B to D, real-webcam check of the thumbs-down clear. |
 | 2026-11-28 (UI refresh merge) | Merged PR #2 into `main` as `1837b2b`, preserving the password removal, hands-free changes and UI refresh as separate commits. Verified both old Vercel projects skipped the PR builds. Brave results are in §2. The temporary review and test servers were stopped, and browser test databases and clips were removed. The next local run starts at first-admin setup. |
